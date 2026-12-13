@@ -28,6 +28,10 @@ Sporadic is a supplement to working out, not a workout program. It is built for 
 ## Pages
 
 - [Home](https://www.sporadic.app/): what Sporadic is, with the list of stacks.
+- [Español](https://www.sporadic.app/es/): página de Sporadic en español.
+- [Français](https://www.sporadic.app/fr/): page Sporadic en français.
+- [Русский](https://www.sporadic.app/ru/): страница Sporadic на русском языке.
+- [العربية](https://www.sporadic.app/ar/): صفحة Sporadic باللغة العربية.
 - [Movement reminders for people who sit at a desk all day](https://www.sporadic.app/movement-at-work/): how Sporadic fits a desk job, what a typical day looks like, research on short bouts of movement, and an FAQ.
 - [Blog](https://www.sporadic.app/blog/): articles on moving more during the workday.
 - [Privacy policy](https://www.sporadic.app/privacy-policy.html)
