@@ -602,6 +602,12 @@ a {
   color: var(--ink-muted);
 }
 
+.language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
 .footer__meta p {
   margin: 0;
 }
