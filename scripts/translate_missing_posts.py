@@ -60,44 +60,30 @@ def translate_batch_fast(texts, target):
     last_error = None
     for attempt in range(4):
         try:
-            host = ENDPOINT if attempt % 2 == 0 else "https://translate.googleapis.com/translate_a/single"
+            host = "https://clients5.google.com/translate_a/t"
             command = ["curl", "--get", "--fail", "--silent", "--show-error", "--max-time", "30"]
-            for key, value in (("client", "gtx"), ("sl", "en"), ("tl", target), ("dt", "t"), ("format", "html"), ("q", query)):
+            for key, value in (("client", "dict-chrome-ex"), ("sl", "en"), ("tl", target), ("q", query)):
                 command.extend(["--data-urlencode", f"{key}={value}"])
             command.append(host)
             completed = subprocess.run(command, check=True, capture_output=True, text=True)
             data = json.loads(completed.stdout)
-            segments = data[0] or []
-            if len(texts) == 1:
-                return ["".join(str(segment[0]) for segment in segments if segment and segment[0])]
-            if len(segments) == len(texts):
-                return [str(segment[0]) for segment in segments]
-            grouped = [[] for _ in texts]
-            last_positions = [-1 for _ in texts]
-            for segment in segments:
-                translated = str(segment[0]) if segment and segment[0] is not None else ""
-                original = str(segment[1]) if len(segment) > 1 and segment[1] is not None else ""
-                candidates = [i for i, text in enumerate(texts) if original and original in text]
-                if not candidates:
-                    raise ValueError(f"could not map translated segment: {original!r}")
-                index = next((i for i in candidates if texts[i].find(original, last_positions[i] + 1) >= 0), candidates[0])
-                position = texts[index].find(original, last_positions[index] + 1)
-                if position < 0: position = texts[index].find(original)
-                grouped[index].append((position, position + len(original), translated))
-                last_positions[index] = position + len(original) - 1
-            results = []
-            for text, parts in zip(texts, grouped):
-                parts.sort(key=lambda item: item[0])
-                output, previous_end = "", 0
-                for start, end, translated in parts:
-                    gap = text[previous_end:start]
-                    if output and gap.isspace(): output += " "
-                    output += translated
-                    previous_end = end
-                results.append(output)
-            if any(not result for result in results):
-                raise ValueError("translation response did not cover every input text")
-            return results
+            translated_html = str(data[0]) if data else ""
+            class Paragraphs(HTMLParser):
+                def __init__(self):
+                    super().__init__()
+                    self.values, self.current = [], None
+                def handle_starttag(self, tag, attrs):
+                    if tag.lower() == "p": self.current = []
+                def handle_endtag(self, tag):
+                    if tag.lower() == "p" and self.current is not None:
+                        self.values.append("".join(self.current)); self.current = None
+                def handle_data(self, value):
+                    if self.current is not None: self.current.append(value)
+            paragraphs = Paragraphs()
+            paragraphs.feed(translated_html)
+            if len(paragraphs.values) != len(texts):
+                raise ValueError(f"translation returned {len(paragraphs.values)} paragraphs for {len(texts)} inputs")
+            return paragraphs.values
         except Exception as error:
             last_error = error
             time.sleep(min(120.0, 15.0 * (2 ** attempt)))
