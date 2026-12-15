@@ -49,6 +49,8 @@ def build(locale: str) -> None:
                   f'<meta content="{html.escape(data["description"], quote=True)}" name="twitter:description">', page, count=1)
 
     if locale != 'en':
+        # The gallery screenshots are English-only, so other locales omit the section.
+        page = re.sub(r'\n\s*<section class="gallery">.*?</section>\n', '\n', page, count=1, flags=re.S)
         page = page.replace('href="css/', 'href="../css/').replace('href="images/', 'href="../images/')
         page = page.replace('src="images/', 'src="../images/').replace('src="js/', 'src="../js/')
         badge = f"../images/app-store-badge-{locale}.svg" if locale in ("es", "fr", "ru") else "../images/app-store-badge.svg"
