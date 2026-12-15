@@ -36,5 +36,20 @@
     "Sporadic on TikTok": "Sporadic en TikTok",
     "Sporadic on Facebook": "Sporadic en Facebook",
     "Blog": "Blog"
+  },
+  "gallery": {
+    "title": "Échale un vistazo",
+    "lede": "Mira la app con capturas del App Store.",
+    "alts": [
+      "Pausas de ejercicio al azar, todo el día: una notificación de nuevo reto de 10 flexiones y los totales de la comunidad.",
+      "Recordatorios de ejercicio que te ponen en movimiento: un reto de 12 abdominales con el botón Mantén pulsado para completar.",
+      "Unos minutos al día para una mejor salud: una racha de 13 días seguidos.",
+      "La pantalla de Rutinas con planes predefinidos como Flexiones diarias y Pausas en la oficina.",
+      "El detalle de una rutina con dificultad Suave, Media e Intensa.",
+      "La pantalla de logros con retos completados y metas por alcanzar.",
+      "La pantalla de progreso con el calendario del mes y las rachas del equipo.",
+      "Invita a tus amigos: un reto de 18 sentadillas con un cronómetro compartido y mensajes de ánimo.",
+      "Un widget de Sporadic en la pantalla de inicio con 493 repeticiones de flexiones del equipo."
+    ]
   }
 }

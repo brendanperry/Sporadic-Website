@@ -21,6 +21,27 @@ def replace_text(source: str, old: str, new: str) -> str:
     return result
 
 
+def localized_gallery(locale: str, gallery: dict) -> str:
+    """The homepage gallery, built from a locale's translated App Store screenshots."""
+    title = html.escape(gallery["title"], quote=True)
+    images = "\n".join(
+        f'        <img src="images/gallery/{locale}/{index:02d}.jpg" width="560" height="1218" '
+        f'loading="{"eager" if index == 1 else "lazy"}" alt="{html.escape(alt, quote=True)}">'
+        for index, alt in enumerate(gallery["alts"], start=1)
+    )
+    return (
+        '    <section class="gallery">\n'
+        '      <div class="wrap">\n'
+        f'        <h2>{title}</h2>\n'
+        f'        <p class="section__lede">{html.escape(gallery["lede"])}</p>\n'
+        '      </div>\n'
+        f'      <div class="gallery__rail" role="region" aria-label="{title}" tabindex="0">\n'
+        f'{images}\n'
+        '      </div>\n'
+        '    </section>\n'
+    )
+
+
 def build(locale: str) -> None:
     data = json.loads((LOCALES / f"{locale}.json").read_text())
     page = BASE.read_text()
@@ -49,8 +70,8 @@ def build(locale: str) -> None:
                   f'<meta content="{html.escape(data["description"], quote=True)}" name="twitter:description">', page, count=1)
 
     if locale != 'en':
-        # The gallery screenshots are English-only, so other locales omit the section.
-        page = re.sub(r'\n\s*<section class="gallery">.*?</section>\n', '\n', page, count=1, flags=re.S)
+        # Swap the English gallery for this locale's translated screenshots.
+        page = re.sub(r'\n\s*<section class="gallery">.*?</section>\n', '\n' + localized_gallery(locale, data["gallery"]), page, count=1, flags=re.S)
         page = page.replace('href="css/', 'href="../css/').replace('href="images/', 'href="../images/')
         page = page.replace('src="images/', 'src="../images/').replace('src="js/', 'src="../js/')
         badge = f"../images/app-store-badge-{locale}.svg" if locale in ("es", "fr", "ru") else "../images/app-store-badge.svg"

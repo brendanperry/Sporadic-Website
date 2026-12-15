@@ -36,5 +36,20 @@
     "Sporadic on TikTok": "Sporadic sur TikTok",
     "Sporadic on Facebook": "Sporadic sur Facebook",
     "Blog": "Blog"
+  },
+  "gallery": {
+    "title": "Un aperçu de l’appli",
+    "lede": "Découvrez l’appli avec des captures d’écran de l’App Store.",
+    "alts": [
+      "Des pauses sport aléatoires toute la journée : une notification de nouveau défi de 10 pompes et les totaux de la communauté.",
+      "Des rappels d’exercice qui vous font bouger : un défi de 12 abdos avec le bouton Maintenez pour terminer.",
+      "Quelques minutes par jour pour une meilleure santé : une série de 13 jours d’affilée.",
+      "L’écran Programmes avec des plans prêts à l’emploi comme Pompes quotidiennes et Pauses au bureau.",
+      "Le détail d’un programme avec les niveaux de difficulté Léger, Moyen et Intense.",
+      "L’écran des succès avec les défis accomplis et les objectifs à atteindre.",
+      "L’écran de progression avec le calendrier du mois et les séries de l’équipe.",
+      "Invitez vos amis : un défi de 18 squats avec un minuteur partagé et des messages d’encouragement.",
+      "Un widget Sporadic sur l’écran d’accueil affichant 493 répétitions de pompes pour une équipe."
+    ]
   }
 }
