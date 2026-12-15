@@ -239,6 +239,15 @@ a {
     background: url("../images/hero-phone.jpg") center / contain no-repeat;
     justify-self: center;
   }
+
+  /* Localized screens: the phone is cropped from each language's Stack gallery shot. */
+  html[lang^="es"] .hero__phone {
+    background-image: url("../images/hero-phone-es.jpg");
+  }
+
+  html[lang^="fr"] .hero__phone {
+    background-image: url("../images/hero-phone-fr.jpg");
+  }
 }
 
 .hero h1 {
