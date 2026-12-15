@@ -252,6 +252,10 @@ a {
   html[lang^="ar"] .hero__phone {
     background-image: url("../images/hero-phone-ar.jpg");
   }
+
+  html[lang^="ru"] .hero__phone {
+    background-image: url("../images/hero-phone-ru.jpg");
+  }
 }
 
 .hero h1 {
