@@ -39,6 +39,7 @@ Sporadic is a supplement to working out, not a workout program. It is built for 
 ## Articles
 
 <!-- posts:begin -->
+- [Do you need a walking pad? What a walking desk does, and the no-gear option](https://www.sporadic.app/blog/walking-pad-under-desk/): What a walking pad under a desk does, what research says about typing and focus, who it suits, and the no-gear option: a short walk every hour or so.
 - [30-day squat challenge: how to finish it without doing 250 squats at once](https://www.sporadic.app/blog/30-day-squat-challenge/): A 30-day squat challenge you can finish: an example day-by-day plan, split into 4 small sets, plus form basics, how to start, and when to rest.
 - [Do 7-minute workouts work? What the research says](https://www.sporadic.app/blog/do-7-minute-workouts-work/): The famous 7-minute workout came from a 2013 journal article. Here is what it said, what it left out, and how short bouts fit current guidelines.
 - [How to create a workout routine you'll keep doing](https://www.sporadic.app/blog/how-to-create-a-workout-routine/): Build a workout routine around when you are free and what you will do. Start with the U.S. guidelines, then fit small bouts into your day.
