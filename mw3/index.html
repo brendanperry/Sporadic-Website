@@ -119,6 +119,42 @@ echo Done</pre>
       <pre>bperry</pre>
     </div>
   </section>
+  <section>
+    <h2>Optional: DLC map packs</h2>
+    <p>Only if you own them on Steam. Finish steps 1 to 4 first.</p>
+    <p>Paste the ones you want into the <strong>Steam console</strong>, one at a time, and wait for each to finish before starting the next.</p>
+    <div class="code">
+      <div>Collection 1: paste into Steam console<button type="button">Copy</button></div>
+      <pre>download_depot 42690 42695 9005316271397236436</pre>
+    </div>
+    <div class="code">
+      <div>Collection 2: paste into Steam console<button type="button">Copy</button></div>
+      <pre>download_depot 42690 42696 2478272765185873756</pre>
+    </div>
+    <div class="code">
+      <div>Collection 3: paste into Steam console<button type="button">Copy</button></div>
+      <pre>download_depot 42690 42697 5810618727794750362</pre>
+    </div>
+    <div class="code">
+      <div>Collection 4: paste into Steam console<button type="button">Copy</button></div>
+      <pre>download_depot 42690 42698 5997898371746217629</pre>
+    </div>
+    <p>When they're all downloaded, paste this whole block into <strong>Command Prompt</strong> to merge them into your MW3 folder. It uses the drive you picked in step 4.</p>
+    <div class="code">
+      <div>Paste into Command Prompt<button type="button" data-enter>Copy</button></div>
+      <pre>@echo off
+set "DEST=<span class="drive">C</span>:\Plutonium Games\Call of Duty Modern Warfare 3"
+for /f "tokens=2*" %a in ('reg query "HKCU\Software\Valve\Steam" /v SteamPath ^| findstr "SteamPath"') do set "SRC=%b\steamapps\content\app_42690"
+set "SRC=%SRC:/=\%"
+if not exist "%SRC%" exit
+if not exist "%DEST%" mkdir "%DEST%"
+for /d %s in ("%SRC%\*") do robocopy "%s" "%DEST%" /E /MOVE /NFL /NDL /NJH /NJS
+echo All DLC files have been moved
+echo They were added to %DEST%
+explorer "%DEST%"
+echo Done</pre>
+    </div>
+  </section>
 </main>
 <script>
   var drives = document.querySelectorAll('.drives button');
