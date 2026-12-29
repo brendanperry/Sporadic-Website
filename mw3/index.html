@@ -33,6 +33,7 @@
   .drives button { min-width:48px; background:transparent; color:var(--text); border:1px solid var(--line); }
   .drives button:hover { background:transparent; border-color:var(--accent); }
   .drives button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--card); }
+  summary { cursor:pointer; color:var(--muted); }
   .path { overflow-wrap:anywhere; font-family:ui-monospace, Consolas, monospace; font-size:0.9em; }
 </style>
 </head>
@@ -121,6 +122,9 @@ echo Done</pre>
   </section>
   <section>
     <h2>Optional: DLC map packs</h2>
+    <p class="important">Don't do this part, because nobody has the DLC.</p>
+    <details>
+      <summary>Show the DLC steps anyway</summary>
     <p>Only if you own them on Steam. Finish steps 1 to 4 first.</p>
     <p>Paste the ones you want into the <strong>Steam console</strong>, one at a time, and wait for each to finish before starting the next.</p>
     <div class="code">
@@ -154,6 +158,7 @@ echo They were added to %DEST%
 explorer "%DEST%"
 echo Done</pre>
     </div>
+    </details>
   </section>
 </main>
 <script>
