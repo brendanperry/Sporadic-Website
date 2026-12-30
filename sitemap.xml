@@ -73,12 +73,37 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sporadic.app/blog/can-you-work-out-every-day/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sporadic.app/blog/how-to-remind-yourself-to-exercise/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sporadic.app/blog/how-to-start-working-out-again/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sporadic.app/blog/my-office-workout-routine/</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sporadic.app/blog/walking-after-eating/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sporadic.app/blog/whats-new-in-sporadic-4-2-0/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sporadic.app/blog/whats-new-in-sporadic-4-3-0/</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.7</priority>
   </url>
@@ -118,6 +143,7 @@
     <priority>0.7</priority>
   </url>
 <!-- posts:end -->
+
 
 
 
