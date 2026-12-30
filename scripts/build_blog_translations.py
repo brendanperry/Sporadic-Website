@@ -38,6 +38,9 @@ def main():
             translated_meta, body = parse_source(translation)
             if locale in ("es", "fr", "ru"):
                 body = body.replace("../../../images/app-store-badge.svg", f"../../../images/app-store-badge-{locale}.svg")
+            # Sibling posts live one level up. "../../<slug>/" resolves to /<locale>/<slug>/, a 404.
+            body = re.sub(r'href="\.\./\.\./([a-z0-9-]+)/"',
+                          lambda m: f'href="../{m[1]}/"' if (DRAFTS / f"{m[1]}.html").exists() else m[0], body)
             source_path = DRAFTS / f"{slug}.html"
             source_meta, _ = parse_source(source_path)
             meta = {**source_meta, **translated_meta, "locale": locale, "draft": False}
